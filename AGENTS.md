@@ -12,8 +12,9 @@
 
 ## Architecture facts
 
-- `backend/main.py:create_app()` builds the app; module-level `app` exists for
-  uvicorn. Tests call `create_app(Settings(...))` with a temp DB/workspace.
+- `backend/main.py:create_app(settings)` builds the app; `run.py` and
+  `desktop.py` pass the app object to uvicorn. Tests call
+  `create_app(Settings(...))` with a temp DB/workspace.
 - `Orchestrator` is the only component allowed to execute a tool. It executes
   only the record returned by `PermissionBroker.claim(id)`.
 - `PermissionBroker` stores canonical JSON params plus a SHA-256 fingerprint.

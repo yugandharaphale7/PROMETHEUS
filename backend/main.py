@@ -244,5 +244,3 @@ def _host_allowed(hostname: str, allowed: tuple[str, ...]) -> bool:
             return True
     return False
 
-
-app = create_app()

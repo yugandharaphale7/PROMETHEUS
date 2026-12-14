@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>PROMETHEUS</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div class="brand-text">
+          <h1>PROMETHEUS</h1>
+          <p>Personal Intelligence System</p>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <div class="status-cell">
+          <span class="status-label">System</span>
+          <span id="system-state" class="status-value" data-state="connecting">Connecting</span>
+        </div>
+        <div class="status-cell">
+          <span class="status-label">Intelligence</span>
+          <span id="provider-state" class="status-value" data-state="connecting">Checking</span>
+        </div>
+        <div class="status-cell status-clock">
+          <span class="status-label">Local time</span>
+          <span id="clock" class="status-value mono">--:--:--</span>
+        </div>
+      </div>
+    </header>
+
+    <aside class="sidebar" aria-label="Subsystem navigation">
+      <div class="panel-heading">Subsystems</div>
+      <nav id="subsystem-nav" class="subsystem-nav"></nav>
+      <div class="sidebar-foot">
+        <div class="mini-stat"><span>Events</span><strong id="stat-events">—</strong></div>
+        <div class="mini-stat"><span>Uptime</span><strong id="stat-uptime">—</strong></div>
+        <div class="mini-stat"><span>Process</span><strong id="stat-rss">—</strong></div>
+      </div>
+    </aside>
+
+    <main class="stage">
+      <div class="stage-head">
+        <div>
+          <span class="eyebrow">Neural topology</span>
+          <h2>Subsystem Globe</h2>
+        </div>
+        <button id="reset-view" class="ghost-button" type="button">Reset view</button>
+      </div>
+      <div id="globe-wrap" class="globe-wrap">
+        <canvas id="globe" role="img" aria-label="Interactive 3D globe of PROMETHEUS subsystems"></canvas>
+        <div id="globe-labels" class="globe-labels" aria-hidden="true"></div>
+        <div id="globe-tooltip" class="globe-tooltip" hidden></div>
+        <div id="globe-empty" class="globe-empty">Connecting to backend…</div>
+        <div class="globe-hint">Drag to rotate · Scroll to zoom · Click to inspect · Double-click to focus</div>
+      </div>
+      <div class="activity-strip" aria-label="Recent backend activity">
+        <span class="eyebrow">Activity</span>
+        <ol id="activity-feed" class="activity-feed">
+          <li data-placeholder="true">No events yet</li>
+        </ol>
+      </div>
+    </main>
+
+    <aside class="inspector" aria-label="Inspector">
+      <div class="panel-heading">Node inspector</div>
+      <section id="inspector" class="inspector-node"></section>
+
+      <section class="inspector-block">
+        <h3>Telemetry</h3>
+        <div id="telemetry" class="kv-list"></div>
+      </section>
+
+      <section class="inspector-block">
+        <h3>Connection</h3>
+        <div class="kv-list">
+          <div class="kv"><span>Event stream</span><strong id="conn-state" data-state="connecting">Connecting</strong></div>
+          <div class="kv"><span>Backend</span><strong id="backend-state">—</strong></div>
+          <div class="kv"><span>AI provider</span><strong id="provider-detail">—</strong></div>
+        </div>
+      </section>
+
+      <section class="inspector-block">
+        <h3>Execution</h3>
+        <div id="execution-state" class="execution-state">No executions recorded.</div>
+      </section>
+
+      <section class="inspector-block">
+        <h3>Permission</h3>
+        <div id="permission-state" class="permission-state">No pending approvals.</div>
+      </section>
+    </aside>
+
+    <footer class="console">
+      <div class="console-head">
+        <span class="eyebrow">Command console</span>
+        <span id="console-meta" class="console-meta mono"></span>
+      </div>
+      <div id="conversation" class="conversation" aria-live="polite" aria-relevant="additions"></div>
+      <form id="command-form" class="command-form" autocomplete="off">
+        <span class="prompt-mark mono" aria-hidden="true">&gt;</span>
+        <label class="sr-only" for="command-input">Command</label>
+        <textarea id="command-input" rows="1" maxlength="4000" placeholder="Ask PROMETHEUS, or type: list files in the workspace"></textarea>
+        <button id="send-button" type="submit" disabled>Transmit</button>
+      </form>
+    </footer>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

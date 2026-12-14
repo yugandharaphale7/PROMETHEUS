@@ -1,0 +1,12 @@
+# PROMETHEUS runtime and test dependencies.
+# Python 3.13 is the target version.
+
+fastapi>=0.115,<1.0        # HTTP API and SSE streaming
+uvicorn>=0.30,<1.0         # ASGI server for browser and desktop modes
+
+# Testing
+pytest>=8.0                # automated test suite
+httpx>=0.27                # required by FastAPI's TestClient
+
+# Optional desktop shell (Windows). Browser mode does not need it.
+pywebview>=5.0; sys_platform == "win32"
